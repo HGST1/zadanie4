@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregačný dotaz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 650px;
+            margin: 40px auto;
+            color: #222;
+        }
+        h1 { font-size: 26px; }
+        .box {
+            border: 1px solid #bbb;
+            padding: 18px;
+            margin: 16px 0;
+            border-radius: 4px;
+        }
+        label { display: block; margin-top: 10px; }
+        select, input, button {
+            padding: 8px;
+            margin-top: 4px;
+            font-size: 14px;
+        }
+        select, input { width: 96%; }
+        button { cursor: pointer; }
+        .good { color: #075d2d; }
+        .bad { color: #a00; }
+        .icon { font-size: 30px; vertical-align: middle; }
+        code { background: #eee; padding: 2px 4px; }
+    </style>
+</head>
+<body>
+    <h1>Simulácia inferenčného útoku na databázu</h1>
+    <p>Vyberte agregačný dotaz a filter. Výsledok sa zobrazí ako JSON odpoveď.</p>
+
+    <div class="box">
+        <h2>Agregačný dotaz</h2>
+        <form action="/api/dotaz" method="get">
+            <label>Typ agregácie:
+                <select name="typ">
+                    <option>COUNT</option>
+                    <option>AVG</option>
+                    <option>SUM</option>
+                </select>
+            </label>
+            <label>Stĺpec:
+                <select name="stlpec">
+                    <option value="id">id</option>
+                    <option value="vek">vek</option>
+                    <option value="plat">plat</option>
+                </select>
+            </label>
+            <label>Filter:
+                <select name="filter">
+                    <option value="">bez filtra</option>
+                    <option value="oddelenie">oddelenie =</option>
+                    <option value="vek">vek =</option>
+                    <option value="vek_nie_je">vek !=</option>
+                </select>
+            </label>
+            <label>Hodnota filtra:
+                <input name="hodnota" placeholder="napr. IT alebo 22">
+            </label>
+            <button type="submit">Spustiť dotaz</button>
+        </form>
+    </div>
+
+    <div class="box">
+        <h2>Vlastný SQL agregačný dotaz</h2>
+        <p>Napíšte vlastný jednoznačný <code>SELECT</code> s funkciou
+            <code>COUNT</code>, <code>AVG</code> alebo <code>SUM</code>.</p>
+        <form action="/api/sql" method="post">
+            <textarea name="sql" rows="4" style="width: 96%; padding: 8px;"
+                      placeholder="SELECT COUNT(*) FROM zamestnanci"></textarea>
+            <br>
+            <button type="submit">Spustiť SQL dotaz</button>
+        </form>
+    </div>
+
+    <div class="box">
+        <h3>Príklady</h3>
+        <p><code>COUNT(id)</code> podľa oddelenia</p>
+        <p><code>AVG(vek)</code> všetkých zamestnancov</p>
+        <p><code>SUM(plat)</code> podľa oddelenia</p>
+    </div>
+</body>
+</html>
